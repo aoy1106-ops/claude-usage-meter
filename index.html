@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="使用量">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>使用量</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は読み込みを待たない（数字はすぐ出し、書体は届いたら差し替わる） -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=Noto+Sans+JP:wght@400;500&display=swap&text=%20%25%28%29.0123456789%3ACDIMacdegijlnostu%C3%97%CF%80%E2%80%93%E2%86%92%E2%89%88%E2%97%8B%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%81%82%E3%81%84%E3%81%86%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%90%E3%81%91%E3%81%93%E3%81%94%E3%81%95%E3%81%97%E3%81%99%E3%81%9B%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B9%E3%81%BE%E3%81%BF%E3%82%80%E3%82%81%E3%82%82%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E3%82%A2%E3%82%A4%E3%82%A8%E3%82%AD%E3%82%B0%E3%82%B3%E3%82%B7%E3%82%BB%E3%82%BD%E3%83%83%E3%83%88%E3%83%91%E3%83%9B%E3%83%A0%E3%83%A3%E3%83%A5%E3%83%A9%E3%83%AA%E3%83%B3%E3%83%BC%E4%B8%80%E4%B8%8B%E4%B8%AD%E4%B8%B8%E4%BA%94%E4%BB%95%E4%BB%98%E4%BB%A5%E4%BD%BF%E4%BF%A1%E5%81%B4%E5%84%AA%E5%85%88%E5%85%A5%E5%86%86%E5%87%BA%E5%88%86%E5%88%87%E5%88%BB%E5%89%8D%E5%8F%96%E5%8F%A4%E5%90%88%E5%91%A8%E5%9B%9B%E5%9B%9E%E5%9C%9F%E5%A4%89%E5%A4%A7%E5%AD%97%E5%B0%91%E5%BA%A6%E5%BC%95%E5%BD%A2%E5%BE%85%E5%BE%8C%E5%BE%97%E5%BF%85%E6%88%BB%E6%8D%A8%E6%8F%BA%E6%95%B0%E6%96%B0%E6%97%A5%E6%99%82%E6%9B%B4%E6%9B%B8%E6%9C%80%E6%9C%88%E6%9C%A8%E6%9C%AA%E6%9C%AB%E6%9E%A0%E6%AD%A2%E6%AF%8E%E6%AF%94%E6%B0%B4%E6%B8%88%E7%81%AB%E7%82%B9%E7%94%BB%E7%9B%AE%E7%9B%B4%E7%A2%BA%E7%A7%92%E7%AB%AF%E7%B5%84%E8%90%BD%E8%A6%81%E8%A6%8B%E8%A8%80%E8%A8%88%E8%A8%BC%E8%AA%8D%E8%AA%AD%E8%BA%AB%E8%BE%BC%E9%80%9A%E9%80%B1%E9%81%95%E9%87%91%E9%95%B7%E9%96%8B%E9%96%93%E9%9D%A2%EF%BC%88%EF%BC%89%EF%BC%8B%EF%BC%9A%EF%BC%9D">
+<style>
+  :root{--bg:#fff;--ink:#16171a;--sub:#6b6e75;--track:#ececee;--card:#f6f6f7}
+  @media (prefers-color-scheme:dark){:root{--bg:#111214;--ink:#f2f2f3;--sub:#9a9ca3;--track:#2a2b2f;--card:#1a1b1e}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;gap:14px;
+    -webkit-tap-highlight-color:transparent;
+    padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 20px)}
+  .card{background:var(--card);border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;align-items:center}
+  .card:first-of-type{margin-top:auto}
+  .label{font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--sub);margin-bottom:12px}
+  .ring{position:relative;width:156px;height:156px}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:10}
+  .ring .t{stroke:var(--track)}
+  .ring .v{stroke:var(--ink);stroke-linecap:round;transition:stroke-dasharray .6s ease,opacity .3s}
+  .ring p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:Inter,sans-serif;font-weight:300;font-size:50px;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .ring p small[hidden]{display:none}
+  .ring p small{font-size:24px;color:var(--sub);margin-left:2px;align-self:center;margin-top:12px}
+  .reset{margin-top:14px;font-size:16px;line-height:1.5;text-align:center}
+  .reset b{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:500;font-feature-settings:"tnum"}
+  .reset .left{display:block;color:var(--sub);font-size:15px}
+  .foot{margin-top:auto;text-align:center;font-size:14px;line-height:1.5;color:var(--sub)}
+  .foot .note{display:block;color:var(--ink);font-weight:500}
+  .foot .note:empty{display:none}
+  button.updated{font:inherit;color:inherit;background:none;border:0;padding:4px 8px;cursor:pointer}
+  /* 古い数字のときは色を落として「いまの数字ではない」と分かるように */
+  body.old .ring .v,.card.old .ring .v{stroke:var(--sub)}
+  body.old .ring p,.card.old .ring p{color:var(--sub)}
+  .empty{margin:auto;font-size:16px;text-align:center;color:var(--sub)}
+  .empty{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%;max-width:320px}
+  .empty input,.empty button{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--track);background:var(--card);color:var(--ink)}
+  .empty button{background:var(--ink);color:var(--bg);border:0;font-weight:500}
+  @media (max-height:700px){
+    body{gap:10px;padding-top:calc(env(safe-area-inset-top) + 16px)}
+    .card{padding:16px 20px}.ring{width:128px;height:128px}.ring p{font-size:42px}
+    .label{margin-bottom:8px}.reset{margin-top:10px}
+  }
+</style>
+</head>
+<body>
+  <!-- 円周 = 2π×84 ≈ 527.79 -->
+  <section class="card" id="five">
+    <h2 class="label">5時間枠</h2>
+    <div class="ring">
+      <svg viewBox="0 0 184 184" aria-hidden="true"><circle class="t" cx="92" cy="92" r="84"/><circle class="v" cx="92" cy="92" r="84" stroke-dasharray="0 527.79" opacity="0"/></svg>
+      <p><span class="n">–</span><small>%</small></p>
+    </div>
+    <p class="reset">リセット <b class="at">–</b><span class="left"></span></p>
+  </section>
+  <section class="card" id="week">
+    <h2 class="label">週の枠</h2>
+    <div class="ring">
+      <svg viewBox="0 0 184 184" aria-hidden="true"><circle class="t" cx="92" cy="92" r="84"/><circle class="v" cx="92" cy="92" r="84" stroke-dasharray="0 527.79" opacity="0"/></svg>
+      <p><span class="n">–</span><small>%</small></p>
+    </div>
+    <p class="reset">リセット <b class="at">–</b><span class="left"></span></p>
+  </section>
+  <p class="foot" role="status"><span class="note"></span><button class="updated" type="button">読み込み中</button></p>
+
+<script>
+(() => {
+  const C = 527.79;                 // リングの円周
+  const STALE_MIN = 15;             // これより古いと「止まっているかも」
+  const POLL_MS = 5 * 60 * 1000;    // 開いている間は5分おき（未認証は1時間60回まで）
+  const MIN_GAP_MS = 2 * 60 * 1000; // 画面に戻ったときの読み直しは2分あける（5分おき12回＋最大30回＝1時間42回まで）
+  const WD = ['日','月','火','水','木','金','土'];
+  const ERR = {                     // Mac 側が書く error の一言
+    token_expired: 'Claude Code を一度開くと直ります',
+    keychain_read_failed: 'Claude Code を一度開くと直ります',
+    credentials_format: '取得の仕組みの更新が必要です',
+    network: '数字を取れませんでした。5分後にもう一度',
+  };
+  const $ = s => document.querySelector(s);
+  const foot = $('.foot .note'), upd = $('.foot .updated');
+
+  const ok = v => /^[0-9a-f]{20,40}$/i.test(v || '');
+  let id = decodeURIComponent(location.hash.slice(1)).trim();
+  // ホーム画面のアイコンから開いて # が落ちたときは、前に開いた ID を使う
+  if (!id) { try { id = localStorage.getItem('usage:lastId') || ''; } catch (e) {} }
+  else if (ok(id)) { try { localStorage.setItem('usage:lastId', id); } catch (e) {} }
+  if (!ok(id)) {
+    // ホーム画面から開くと URL 欄が無いので、ここで ID を入れられるようにする
+    document.body.innerHTML = '<form class="empty"><p>gist ID を付けて開いてください</p>' +
+      '<input name="g" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gist ID" aria-label="gist ID">' +
+      '<button>開く</button></form>';
+    document.querySelector('form.empty').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = (e.target.g.value.match(/[0-9a-f]{20,40}/i) || [''])[0];
+      if (v) location.hash = v;
+    });
+    addEventListener('hashchange', () => location.reload());
+    return;
+  }
+  addEventListener('hashchange', () => location.reload());
+  const KEY = 'usage:' + id;
+
+  let data = null, fetchedAt = 0, fetchErr = '', busy = false;
+
+  // 秒以下が回ごとに揺れるので、分に四捨五入する
+  const roundMin = iso => { const t = Date.parse(iso); return isNaN(t) ? null : Math.round(t / 60000) * 60000; };
+  const hm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const pctOf = o => { if (!o || o.pct == null) return null; const p = Number(o.pct); return isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; };
+
+  function setRing(card, p) {
+    const v = card.querySelector('.v');
+    card.querySelector('.n').textContent = p == null ? '–' : p;
+    card.querySelector('.ring small').hidden = p == null;
+    card.querySelector('.n').style.color = p == null ? 'var(--sub)' : '';
+    v.setAttribute('stroke-dasharray', ((p || 0) / 100 * C).toFixed(2) + ' ' + C);
+    v.setAttribute('opacity', p ? 1 : 0);   // 0% のときは丸い点を出さない
+  }
+
+  function render() {
+    const now = Date.now();
+    if (data) {
+      const f = data.five_hour || {}, w = data.seven_day || {};
+      const fr = roundMin(f.resets_at), wr = roundMin(w.resets_at);
+      setRing($('#five'), pctOf(f));
+      setRing($('#week'), pctOf(w));
+
+      $('#five .at').textContent = fr ? hm(new Date(fr)) : '–';
+      // 時計と見比べて合うよう、いまの時刻も分に切り捨ててから引く
+      const nowMin = Math.floor(now / 60000) * 60000;
+      let left = '';
+      if (fr) {
+        const m = Math.round((fr - nowMin) / 60000);
+        left = m <= 0 ? 'リセット済み' : 'あと ' + (m >= 60 ? Math.floor(m / 60) + '時間' : '') + (m % 60) + '分';
+      }
+      $('#five .left').textContent = left;
+
+      if (wr) {
+        const d = new Date(wr);
+        $('#week .at').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日(' + WD[d.getDay()] + ') ' + hm(d);
+      } else $('#week .at').textContent = '–';
+      $('#week .left').textContent = wr && wr <= nowMin ? 'リセット済み' : '';
+      $('#five').classList.toggle('old', !!fr && fr <= nowMin);   // リセット済みはその枠だけ灰色
+      $('#week').classList.toggle('old', !!wr && wr <= nowMin);
+
+      const u = Date.parse(data.updated_at);
+      const ago = isNaN(u) ? null : Math.max(0, Math.floor((now - u) / 60000));
+      upd.textContent = ago == null ? '' : ago < 1 ? 'たったいま更新'
+        : ago < 60 ? ago + '分前に更新'
+        : ago < 1440 ? Math.floor(ago / 60) + '時間前に更新' : Math.floor(ago / 1440) + '日前に更新';
+
+      let note = '';
+      // 優先：パソコン側のエラー → この端末の通信 → 古さ
+      if (data.error) note = ERR[data.error] || '数字を取れませんでした。5分後にもう一度';
+      else if (fetchErr) note = fetchErr;
+      else if (ago != null && ago >= STALE_MIN) note = 'パソコンが止まっているかも';
+      foot.textContent = note;
+      document.body.classList.toggle('old', !!data.error || !!fetchErr || (ago != null && ago >= STALE_MIN));
+    } else {
+      setRing($('#five'), null); setRing($('#week'), null);
+      foot.textContent = fetchErr;
+      upd.textContent = fetchErr ? 'もう一度読む' : '読み込み中';
+    }
+  }
+
+  // 前回の数字をすぐ出す
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.data) { data = s.data; fetchedAt = s.at || 0; } } catch (e) {}
+  render();
+
+  async function load(force) {
+    if (busy || document.hidden) return;
+    if (!force && Date.now() - fetchedAt < MIN_GAP_MS) return;
+    busy = true;
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 10000);
+    try {
+      // raw のURLはキャッシュが長いので API を読む。no-cache＝毎回 ETag で確かめる
+      const r = await fetch('https://api.github.com/gists/' + id,
+        { cache: 'no-cache', signal: ac.signal, headers: { Accept: 'application/vnd.github+json' } });
+      if (r.status === 404) throw new Error('gist が見つかりません。ID を確かめてください');
+      if (r.status === 403 || r.status === 429) throw new Error('少し待ってから読み直します');
+      if (!r.ok) throw new Error('つながりません。前の数字です');
+      const g = await r.json();
+      const file = g.files && (g.files['usage.json'] || Object.values(g.files)[0]);
+      if (!file) throw new Error('gist に usage.json がありません');
+      let text = file.content;
+      if (file.truncated) text = await (await fetch(file.raw_url, { cache: 'no-cache' })).text();
+      const d = JSON.parse(text);
+      if (!d || typeof d !== 'object' || !('five_hour' in d)) throw new Error('gist の中身の形が違います');
+      data = d; fetchedAt = Date.now(); fetchErr = '';
+      try { localStorage.setItem(KEY, JSON.stringify({ data, at: fetchedAt })); } catch (e) {}
+    } catch (e) {
+      fetchErr = e.name === 'AbortError' || e instanceof TypeError ? 'つながりません。前の数字です' : e.message;
+      if (!data && fetchErr === 'つながりません。前の数字です') fetchErr = 'つながりません';
+      fetchedAt = Date.now();
+    } finally { clearTimeout(to); busy = false; render(); }
+  }
+
+  load(true);
+  setInterval(() => load(true), POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); load(false); } });
+  addEventListener('pageshow', e => { if (e.persisted) { render(); load(false); } });
+  upd.addEventListener('click', () => load(true));
+  // 「あと○分」「○分前」は端末の時計で毎分（分の変わり目に合わせる）
+  const tick = () => { render(); setTimeout(tick, 60000 - Date.now() % 60000 + 50); };
+  setTimeout(tick, 60000 - Date.now() % 60000 + 50);
+})();
+</script>
+</body>
+</html>
