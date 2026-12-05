@@ -92,7 +92,7 @@
   const POLL_MS = 5 * 60 * 1000;    // 開いている間は5分おき（未認証は1時間60回まで）
   const MIN_GAP_MS = 2 * 60 * 1000; // 画面に戻ったときの読み直しは2分あける（5分おき12回＋最大30回＝1時間42回まで）
   const WD = ['日','月','火','水','木','金','土'];
-  const ERR = {                     // Mac 側が書く error の一言
+  const ERR = {                     // パソコン側（Mac・Windows）が書く error の一言
     token_expired: 'Claude Code を一度開くと直ります',
     keychain_read_failed: 'Claude Code を一度開くと直ります',
     credentials_format: '取得の仕組みの更新が必要です',
